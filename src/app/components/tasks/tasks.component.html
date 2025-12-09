@@ -1,0 +1,13 @@
+<div class="tasks-container">
+  <div class="header">
+    <h2>My Tasks</h2>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <app-task-form
+    [taskToEdit]="taskToEdit"
+    (formSubmitted)="clearEdit()"
+  ></app-task-form>
+
+  <app-task-list (editTask)="editTask($event)"></app-task-list>
+</div>

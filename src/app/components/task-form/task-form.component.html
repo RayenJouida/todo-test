@@ -1,0 +1,27 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  <input
+    type="text"
+    formControlName="title"
+    placeholder="Title"
+    [class.invalid]="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+  />
+  <textarea
+    formControlName="description"
+    placeholder="Description"
+  ></textarea>
+  <input
+    type="number"
+    formControlName="priority"
+    min="1"
+    max="5"
+    [class.invalid]="taskForm.get('priority')?.invalid && taskForm.get('priority')?.touched"
+  />
+  <input
+    type="date"
+    formControlName="dueDate"
+    [class.invalid]="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched"
+  />
+  <button type="submit" [disabled]="taskForm.invalid">
+    {{ taskToEdit ? 'Update Task' : 'Add Task' }}
+  </button>
+</form>

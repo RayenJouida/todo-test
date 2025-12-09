@@ -1,0 +1,23 @@
+<div class="task-list">
+  <div
+    class="task-card"
+    *ngFor="let task of tasks$ | async"
+    [ngClass]="{ completed: task.completed }"
+  >
+    <div class="task-info">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+      <p class="meta">
+        <span class="priority">Priority: {{ task.priority }}</span> |
+        <span class="due">Due: {{ task.dueDate | date }}</span>
+      </p>
+    </div>
+    <div class="task-actions">
+      <button (click)="toggleCompletion(task.id)">
+        {{ task.completed ? 'Mark as Pending' : 'Mark as Completed' }}
+      </button>
+      <button class="edit-btn" (click)="editTask.emit(task)">Edit</button>
+      <button class="delete-btn" (click)="delete(task.id)">Delete</button>
+    </div>
+  </div>
+</div>

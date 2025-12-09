@@ -1,0 +1,83 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+    &.completed {
+      background-color: #f0f0f0;
+      text-decoration: line-through;
+      color: #777;
+    }
+
+    .task-info {
+      h3 {
+        margin: 0 0 0.2rem 0;
+        font-size: 1.1rem;
+      }
+
+      p {
+        margin: 0.2rem 0;
+        font-size: 0.95rem;
+      }
+
+      .meta {
+        font-size: 0.85rem;
+        color: #555;
+
+        .priority {
+          font-weight: 500;
+        }
+      }
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 0.5rem;
+
+      button {
+        padding: 0.3rem 0.6rem;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+
+        &.edit-btn {
+          background-color: #f1c40f;
+          color: #fff;
+
+          &:hover {
+            background-color: #d4ac0d;
+          }
+        }
+
+        &.delete-btn {
+          background-color: #e74c3c;
+          color: #fff;
+
+          &:hover {
+            background-color: #c0392b;
+          }
+        }
+
+        &:not(.edit-btn):not(.delete-btn) {
+          background-color: #3498db;
+          color: #fff;
+
+          &:hover {
+            background-color: #2980b9;
+          }
+        }
+      }
+    }
+  }
+}
